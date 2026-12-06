@@ -37,11 +37,12 @@
 
 ### 基于哈希的签名
 
-阅读路线为 **Lamport → WOTS → WOTS+ → MSS → XMSS**，从一次性签名、Checksum 与哈希链，逐步进入公钥认证和完整的有状态方案。
+阅读路线为 **Lamport → WOTS → WOTS+ → MSS → XMSS 单树签名 → XMSS-MT 多树签名**，从一次性签名、Checksum 与哈希链，逐步进入公钥认证和有状态的多树方案。
 
 - [Lamport](docs/hash-based-pqc/lamport.md)、[WOTS](docs/hash-based-pqc/WOTS.md) 与 [WOTS+](docs/hash-based-pqc/WOTS+.md)：理解一次性限制、哈希链、Checksum 和公开掩码。
 - [MSS](docs/hash-based-pqc/MSS.md)：理解公钥压缩、Merkle 认证路径与状态管理。
-- [XMSS](docs/hash-based-pqc/XMSS.md)：对照 RFC 8391，学习公开种子、地址、L-tree、消息摘要与完整签名流程，附四叶树例子和签名大小推导。
+- [XMSS 单树签名](docs/hash-based-pqc/XMSS.md) 对照 RFC 8391，讲解公开种子、地址、L-tree、消息摘要与完整签名流程，附四叶树例子和签名大小推导。
+- [XMSS-MT 多树签名](docs/hash-based-pqc/XMSS-MT.md) 用两层四叶树演示全局索引拆分、上层签署下层树根，以及换树前后签名的变化。
 
 XMSS 的组件实验只依赖 Python 标准库，在仓库根目录执行 `python3 scripts/xmss_walkthrough.py`。它检查哈希链接续、地址变化、L-tree 奇数节点处理与签名长度，不提供完整签名器。
 
@@ -98,7 +99,7 @@ uv run --frozen python scripts/check_browser.py
 
 已安装 Google Chrome 的 macOS 环境可以省略 Chromium 安装步骤。浏览器检查覆盖基础格密码学长文的公式、图片、脚注、搜索和手机宽度，以及区块链专题的阅读入口、章节导航、资料来源跳转、中文搜索和手机宽度。
 
-还会检查 [Lamport](docs/hash-based-pqc/lamport.md)、[WOTS](docs/hash-based-pqc/WOTS.md) 和 [MSS](docs/hash-based-pqc/MSS.md) 的公式与演示：Lamport 的全部 16 种摘要，WOTS 的全部 16 个链位置、Checksum 对照和参数计算，以及 MSS 的四叶认证路径、SHA-256 独立计算对照和篡改检测。检查覆盖键盘操作、深浅主题、手机布局和无 JavaScript 时的静态示例。WOTS+ 与 XMSS 的页面显示需另行预览；XMSS 的组件实验使用上面的独立脚本。浏览器检查目前在本地运行，未接入 CI。检查范围及注意事项见[贡献指南](CONTRIBUTING.md)。
+还会检查 [Lamport](docs/hash-based-pqc/lamport.md)、[WOTS](docs/hash-based-pqc/WOTS.md) 和 [MSS](docs/hash-based-pqc/MSS.md) 的公式与演示：Lamport 的全部 16 种摘要，WOTS 的全部 16 个链位置、Checksum 对照和参数计算，以及 MSS 的四叶认证路径、SHA-256 独立计算对照和篡改检测。检查覆盖键盘操作、深浅主题、手机布局和无 JavaScript 时的静态示例。WOTS+、XMSS 单树签名和 XMSS-MT 多树签名的页面显示需另行预览。单树篇的组件实验使用上面的独立脚本。浏览器检查目前在本地运行，未接入 CI。检查范围及注意事项见[贡献指南](CONTRIBUTING.md)。
 
 ## GitHub Pages 发布
 
@@ -119,7 +120,7 @@ uv run --frozen python scripts/check_browser.py
 | `docs/basic-lattice-cryptography-notes-zh.md` | 基础格密码学专题及补充推导 |
 | `docs/basic-lattice-cryptography-2024-1287.pdf` | 基础格密码学专题对应的英文原文 |
 | `docs/blockchain/` | PQC 与区块链专题导读及迁移现状整理 |
-| `docs/hash-based-pqc/` | 从一次性签名、Merkle 认证到 XMSS 的学习笔记 |
+| `docs/hash-based-pqc/` | 从一次性签名、Merkle 认证到 XMSS 单树与多树签名的学习笔记 |
 | `docs/output/` | 正文引用的图片 |
 | `docs/assets/`、`overrides/` | 网站样式、水印、本地数学资源与模板 |
 | `zensical.toml` | 站点信息、导航、署名与 GitHub 链接 |

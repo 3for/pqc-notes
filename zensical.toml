@@ -15,7 +15,8 @@ nav = [
     { "WOTS 与 Checksum" = "hash-based-pqc/WOTS.md" },
     { "WOTS+ 与公开掩码" = "hash-based-pqc/WOTS+.md" },
     { "Merkle 认证与 MSS" = "hash-based-pqc/MSS.md" },
-    { "XMSS" = "hash-based-pqc/XMSS.md" },
+    { "XMSS 单树签名" = "hash-based-pqc/XMSS.md" },
+    { "XMSS-MT 多树签名" = "hash-based-pqc/XMSS-MT.md" },
   ] },
   { "PQC 与区块链" = [
     { "专题导读" = "blockchain/index.md" },

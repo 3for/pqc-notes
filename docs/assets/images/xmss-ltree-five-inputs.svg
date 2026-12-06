@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="304" viewBox="0 0 480 304"
+     role="img" aria-labelledby="title desc">
+  <title id="title">五个 WOTS+ 链终点在 L-tree 中逐轮归并</title>
+  <desc id="desc">从下往上，第一轮 p0 与 p1 合并为 u0，p2 与 p3 合并为 u1，p4 原样上移。第二轮 u0 与 u1 合并为 v0，p4 再次原样上移。第三轮 v0 与 p4 合并为根 Li。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #27364a; }
+    .label { font-size: 19px; text-anchor: middle; dominant-baseline: central; }
+    .round { font-size: 16px; fill: #475569; dominant-baseline: central; }
+    .merge { fill: none; stroke: #0f766e; stroke-width: 2.5; stroke-linejoin: round; }
+    .carry { fill: none; stroke: #a0490d; stroke-width: 2.5; stroke-dasharray: 5 4; }
+    .node { fill: #fff; stroke: #64748b; stroke-width: 1.5; }
+    .unpaired { fill: #fff7ed; stroke: #a0490d; stroke-width: 1.5; }
+  </style>
+  <rect width="480" height="304" rx="14" fill="#fff"/>
+  <g class="round">
+    <text x="16" y="36">第 3 轮</text>
+    <text x="16" y="99">第 2 轮</text>
+    <text x="16" y="162">第 1 轮</text>
+    <text x="16" y="225">链终点</text>
+  </g>
+  <path class="merge" d="M100 225 140 162 180 225 M260 225 300 162 340 225
+    M140 162 220 99 300 162 M220 99 320 36 420 99"/>
+  <path class="carry" d="M420 225V99"/>
+  <g class="node">
+    <circle cx="100" cy="225" r="17"/><circle cx="180" cy="225" r="17"/>
+    <circle cx="260" cy="225" r="17"/><circle cx="340" cy="225" r="17"/>
+    <circle cx="140" cy="162" r="17"/><circle cx="300" cy="162" r="17"/>
+    <circle cx="220" cy="99" r="17"/>
+  </g>
+  <g class="unpaired">
+    <circle cx="420" cy="225" r="17"/><circle cx="420" cy="162" r="17"/>
+    <circle cx="420" cy="99" r="17"/>
+  </g>
+  <rect x="296" y="20" width="48" height="32" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+  <g class="label">
+    <text x="100" y="225">p₀</text><text x="180" y="225">p₁</text>
+    <text x="260" y="225">p₂</text><text x="340" y="225">p₃</text>
+    <text x="420" y="225">p₄</text>
+    <text x="140" y="162">u₀</text><text x="300" y="162">u₁</text>
+    <text x="420" y="162">p₄</text>
+    <text x="220" y="99">v₀</text><text x="420" y="99">p₄</text>
+    <text x="320" y="36" font-weight="650">Lᵢ</text>
+  </g>
+  <path class="merge" d="M55 276H87"/>
+  <text class="round" x="96" y="276">两个节点哈希合并</text>
+  <path class="carry" d="M262 276H294"/>
+  <text class="round" x="303" y="276">原值带到下一轮</text>
+</svg>

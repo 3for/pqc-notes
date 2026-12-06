@@ -23,9 +23,9 @@
 
 从一次性签名逐步走向完整的有状态方案，理解哈希链、公钥认证、地址派生和状态管理。
 
-阅读路线：[Lamport](hash-based-pqc/lamport.md) → [WOTS 与 Checksum](hash-based-pqc/WOTS.md) → [WOTS+ 与公开掩码](hash-based-pqc/WOTS+.md) → [Merkle 认证与 MSS](hash-based-pqc/MSS.md) → [XMSS](hash-based-pqc/XMSS.md)。
+阅读路线：[Lamport](hash-based-pqc/lamport.md) → [WOTS 与 Checksum](hash-based-pqc/WOTS.md) → [WOTS+ 与公开掩码](hash-based-pqc/WOTS+.md) → [Merkle 认证与 MSS](hash-based-pqc/MSS.md) → [XMSS 单树签名](hash-based-pqc/XMSS.md) → [XMSS-MT 多树签名](hash-based-pqc/XMSS-MT.md)。
 
-最新的 XMSS 笔记对照 RFC 8391，解释公开种子、地址、L-tree 和完整签名流程，附四叶树验签例子及 Python 组件实验。后续将继续讨论多树结构与无状态签名。
+单树 XMSS 笔记附四叶树验签例子和 Python 组件实验。多树篇接着用同样大小的树演示上层如何签署下层树根，并比较相同签名容量下，两层和四层方案的签名长度。
 
 ## PQC 与区块链
 

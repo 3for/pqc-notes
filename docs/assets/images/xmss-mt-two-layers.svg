@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464 552" role="img" aria-labelledby="title desc">
+  <title id="title">一棵顶层 XMSS 树认证四棵底层树</title>
+  <desc id="desc">从左向右读。顶层树 T 的四片叶子各有一把 WOTS+ 密钥，分别签署底层树 B0 至 B3 的根 R0 至 R3。每棵底层树有四片叶子，从上到下对应全局消息索引 0 至 15。加粗路径连接顶层叶子 1、底层根 R1 和全局索引 6。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #27364a; }
+    .heading { font-size: 17px; font-weight: 650; }
+    .label { font-size: 18px; text-anchor: middle; dominant-baseline: central; }
+    .edge, .selected-edge, .sign { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .edge { stroke: #94a3b8; stroke-width: 2; }
+    .selected-edge { stroke: #0f766e; stroke-width: 4; }
+    .sign { stroke: #9a4c13; stroke-width: 2.5; stroke-dasharray: 5 5; marker-end: url(#arrow); }
+    .joint { fill: #64748b; }
+    .node { fill: #fff; stroke: #64748b; stroke-width: 1.5; }
+    .selected { fill: #ccfbf1; stroke: #0f766e; stroke-width: 2.5; }
+    .tree-name { font-size: 17px; font-weight: 650; fill: #475569; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" markerWidth="4" markerHeight="4" refX="7.5" refY="4" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#9a4c13"/>
+    </marker>
+    <!-- The origin is the subtree root. The four leaf indices are labelled separately. -->
+    <g id="bottom-tree">
+      <path class="edge" d="M0 0 61 -28 144 -42 M61 -28 144 -14 M0 0 61 28 144 14 M61 28 144 42"/>
+      <circle class="joint" cx="61" cy="-28" r="4"/>
+      <circle class="joint" cx="61" cy="28" r="4"/>
+    </g>
+    <rect id="top-leaf" x="126" y="-15" width="60" height="30" rx="8"/>
+    <rect id="bottom-root" x="254" y="-15" width="46" height="30" rx="8"/>
+  </defs>
+
+  <rect width="464" height="552" rx="14" fill="#fff"/>
+  <g fill="#f1f5f9">
+    <rect x="239" y="44" width="211" height="116" rx="10"/>
+    <rect x="239" y="168" width="211" height="116" rx="10"/>
+    <rect x="239" y="292" width="211" height="116" rx="10"/>
+    <rect x="239" y="416" width="211" height="116" rx="10"/>
+  </g>
+  <g class="heading">
+    <text x="16" y="31">顶层树 T</text>
+    <text x="244" y="31">底层树</text>
+    <text x="445" y="31" text-anchor="end">全局索引</text>
+  </g>
+
+  <!-- Top tree, drawn from root to leaves. -->
+  <path class="edge" d="M33 288 85 164 156 102 M85 164 156 226 M33 288 85 412 156 350 M85 412 156 474"/>
+  <path class="selected-edge" d="M33 288 85 164 156 226"/>
+  <circle cx="85" cy="164" r="4.5" fill="#0f766e"/>
+  <circle class="joint" cx="85" cy="412" r="4"/>
+  <rect class="selected" x="10" y="272" width="46" height="32" rx="8"/>
+  <text class="label" x="33" y="288">R<tspan baseline-shift="sub" font-size="12">T</tspan></text>
+
+  <g transform="translate(0 102)">
+    <use href="#top-leaf" class="node"/>
+    <text class="label" x="156" y="0">叶子 0</text>
+    <path class="sign" d="M190 0H250"/>
+    <use href="#bottom-tree" x="277"/>
+    <use href="#bottom-root" class="node"/>
+    <text class="tree-name" x="251" y="-26">B₀</text>
+    <text class="label" x="277" y="0">R₀</text>
+    <g class="label">
+      <text x="433" y="-42">0</text>
+      <text x="433" y="-14">1</text>
+      <text x="433" y="14">2</text>
+      <text x="433" y="42">3</text>
+    </g>
+  </g>
+  <g transform="translate(0 226)">
+    <use href="#top-leaf" class="selected"/>
+    <text class="label" x="156" y="0">叶子 1</text>
+    <path class="sign" style="stroke-width: 3.5" d="M190 0H250"/>
+    <use href="#bottom-tree" x="277"/>
+    <path class="selected-edge" d="M277 0 338 28 421 14"/>
+    <circle cx="338" cy="28" r="4.5" fill="#0f766e"/>
+    <use href="#bottom-root" class="selected"/>
+    <text class="tree-name" x="251" y="-26">B₁</text>
+    <text class="label" x="277" y="0">R₁</text>
+    <circle class="selected" cx="433" cy="14" r="12"/>
+    <g class="label">
+      <text x="433" y="-42">4</text>
+      <text x="433" y="-14">5</text>
+      <text x="433" y="14" font-weight="700">6</text>
+      <text x="433" y="42">7</text>
+    </g>
+  </g>
+  <g transform="translate(0 350)">
+    <use href="#top-leaf" class="node"/>
+    <text class="label" x="156" y="0">叶子 2</text>
+    <path class="sign" d="M190 0H250"/>
+    <use href="#bottom-tree" x="277"/>
+    <use href="#bottom-root" class="node"/>
+    <text class="tree-name" x="251" y="-26">B₂</text>
+    <text class="label" x="277" y="0">R₂</text>
+    <g class="label">
+      <text x="433" y="-42">8</text>
+      <text x="433" y="-14">9</text>
+      <text x="433" y="14">10</text>
+      <text x="433" y="42">11</text>
+    </g>
+  </g>
+  <g transform="translate(0 474)">
+    <use href="#top-leaf" class="node"/>
+    <text class="label" x="156" y="0">叶子 3</text>
+    <path class="sign" d="M190 0H250"/>
+    <use href="#bottom-tree" x="277"/>
+    <use href="#bottom-root" class="node"/>
+    <text class="tree-name" x="251" y="-26">B₃</text>
+    <text class="label" x="277" y="0">R₃</text>
+    <g class="label">
+      <text x="433" y="-42">12</text>
+      <text x="433" y="-14">13</text>
+      <text x="433" y="14">14</text>
+      <text x="433" y="42">15</text>
+    </g>
+  </g>
+</svg>
