@@ -1,6 +1,6 @@
 [project]
 site_name = "PQC Notes"
-site_description = "深入探索后量子密码：从论文与标准到实际实现，涵盖格密码学与区块链后量子迁移。"
+site_description = "深入探索后量子密码：从论文与标准到实际实现，涵盖格密码学、基于哈希的签名与区块链后量子迁移。"
 site_url = "https://3for.github.io/pqc-notes/"
 repo_url = "https://github.com/3for/pqc-notes"
 repo_name = "3for/pqc-notes"
@@ -10,6 +10,13 @@ site_dir = "site"
 nav = [
   { "首页" = "index.md" },
   { "基础格密码学" = "basic-lattice-cryptography-notes-zh.md" },
+  { "基于哈希的签名" = [
+    { "Lamport 一次性签名" = "hash-based-pqc/lamport.md" },
+    { "WOTS 与 Checksum" = "hash-based-pqc/WOTS.md" },
+    { "WOTS+ 与公开掩码" = "hash-based-pqc/WOTS+.md" },
+    { "Merkle 认证与 MSS" = "hash-based-pqc/MSS.md" },
+    { "XMSS" = "hash-based-pqc/XMSS.md" },
+  ] },
   { "PQC 与区块链" = [
     { "专题导读" = "blockchain/index.md" },
     { "区块链后量子迁移现状" = "blockchain/pqc-migration.md" },
@@ -64,6 +71,7 @@ toc_depth = 4
 [project.markdown_extensions.tables]
 [project.markdown_extensions.footnotes]
 [project.markdown_extensions.attr_list]
+[project.markdown_extensions.pymdownx.superfences]
 
 [project.markdown_extensions.pymdownx.arithmatex]
 generic = true

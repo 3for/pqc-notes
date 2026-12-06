@@ -19,6 +19,14 @@
 
 [下载对应版本的英文原文](basic-lattice-cryptography-2024-1287.pdf)。
 
+## 基于哈希的签名
+
+从一次性签名逐步走向完整的有状态方案，理解哈希链、公钥认证、地址派生和状态管理。
+
+阅读路线：[Lamport](hash-based-pqc/lamport.md) → [WOTS 与 Checksum](hash-based-pqc/WOTS.md) → [WOTS+ 与公开掩码](hash-based-pqc/WOTS+.md) → [Merkle 认证与 MSS](hash-based-pqc/MSS.md) → [XMSS](hash-based-pqc/XMSS.md)。
+
+最新的 XMSS 笔记对照 RFC 8391，解释公开种子、地址、L-tree 和完整签名流程，附四叶树验签例子及 Python 组件实验。后续将继续讨论多树结构与无状态签名。
+
 ## PQC 与区块链
 
 围绕**威胁模型、协议迁移与实现研究**，整理区块链中的后量子迁移进展、签名方案与评估方法。
